@@ -1,0 +1,80 @@
+services:
+  db:
+    image: mariadb:11.4
+    container_name: faculdade_mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root123
+      MARIADB_DATABASE: faculdade_crud
+      MARIADB_USER: faculdade
+      MARIADB_PASSWORD: faculdade123
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./sql/banco.sql:/docker-entrypoint-initdb.d/01_banco.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - faculdade_net
+
+  php_admin:
+    build: ./modulo4_php_admin
+    container_name: faculdade_php_admin
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: faculdade_crud
+      DB_USER: faculdade
+      DB_PASS: faculdade123
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    networks:
+      - faculdade_net
+
+  backend:
+    build: ./modulo5_node_react/backend
+    container_name: faculdade_backend
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: faculdade_crud
+      DB_USER: faculdade
+      DB_PASS: faculdade123
+      FRONTEND_URL: http://localhost:5173
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3001:3001"
+    networks:
+      - faculdade_net
+
+  frontend:
+    build: ./modulo5_node_react/frontend
+    container_name: faculdade_frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:3001/api
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+    networks:
+      - faculdade_net
+
+volumes:
+  db_data:
+
+networks:
+  faculdade_net:
+    driver: bridge
