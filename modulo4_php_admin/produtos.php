@@ -15,6 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare('DELETE FROM produtos WHERE id = ?');
             $stmt->execute([$id]);
+            avisar_alteracao('produtos');
             flash('success', 'Produto excluído com sucesso.');
         }
         header('Location: produtos.php');
@@ -37,10 +38,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare('UPDATE produtos SET categoria_id=?, nome=?, descricao=?, preco=?, estoque=?, ativo=? WHERE id=?');
             $stmt->execute([$categoria_id, $nome, $descricao, $preco, $estoque, $ativo, $id]);
+            avisar_alteracao('produtos');
             flash('success', 'Produto atualizado com sucesso.');
         } else {
             $stmt = $pdo->prepare('INSERT INTO produtos (categoria_id, nome, descricao, preco, estoque, ativo) VALUES (?, ?, ?, ?, ?, ?)');
             $stmt->execute([$categoria_id, $nome, $descricao, $preco, $estoque, $ativo]);
+            avisar_alteracao('produtos');
             flash('success', 'Produto cadastrado com sucesso.');
         }
         header('Location: produtos.php');

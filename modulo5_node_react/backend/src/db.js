@@ -8,6 +8,7 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || 'faculdade_crud',
   waitForConnections: true,
   connectionLimit: 10,
+  connectTimeout: 3000,
   queueLimit: 0,
   decimalNumbers: true,
 });

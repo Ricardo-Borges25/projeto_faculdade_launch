@@ -24,7 +24,7 @@ function Header({ active, setActive }) {
         <span>LC</span>
         <div>
           <strong>React + Node</strong>
-          <small>Projeto Módulo 5</small>
+          <small>Projeto Módulo 8</small>
         </div>
       </div>
       <nav>

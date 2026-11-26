@@ -1,0 +1,10 @@
+Summary,Issue Type,Description,Priority
+Cache das listas,Story,"Como operador quero consultas rápidas. Aceite: MISS, HIT e TTL 60 segundos.",High
+Invalidar cache nas gravações,Story,"Como operador quero dados atualizados. Aceite: PUT seguido de MISS e valor atualizado.",High
+Publicar e consumir eventos,Story,"Como desenvolvedor quero acompanhar eventos. Aceite: logs de publicação e recebimento.",High
+Configurar Nginx e Compose,Task,"Aceite: interface e API acessíveis via proxy.",High
+Documentar OpenAPI,Task,"Aceite: Swagger acessível com rotas de cadastros.",Medium
+Pipeline de testes,Task,"Aceite: testes e integração no GitHub Actions.",High
+Cache após alterações PHP,Task,"Aceite: gravação PHP invalida a chave correspondente.",High
+Capturar evidências,Task,"Aceite: capturas reais de Jira, execução, Swagger e logs.",Medium
+Corrigir valor decimal no PHP,Bug,"Valor enviado pelo input number deve manter os centavos. Aceite: 199.90 permanece 199.90.",Medium

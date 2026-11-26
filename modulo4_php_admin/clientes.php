@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare('DELETE FROM clientes WHERE id = ?');
             $stmt->execute([$id]);
+            avisar_alteracao('clientes');
             flash('success', 'Cliente excluído com sucesso.');
         }
         header('Location: clientes.php');
@@ -35,10 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare('UPDATE clientes SET nome=?, email=?, documento=?, telefone=?, ativo=? WHERE id=?');
             $stmt->execute([$nome, $email, $documento, $telefone, $ativo, $id]);
+            avisar_alteracao('clientes');
             flash('success', 'Cliente atualizado com sucesso.');
         } else {
             $stmt = $pdo->prepare('INSERT INTO clientes (nome, email, documento, telefone, ativo) VALUES (?, ?, ?, ?, ?)');
             $stmt->execute([$nome, $email, $documento, $telefone, $ativo]);
+            avisar_alteracao('clientes');
             flash('success', 'Cliente cadastrado com sucesso.');
         }
         header('Location: clientes.php');

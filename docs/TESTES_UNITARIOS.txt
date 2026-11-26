@@ -1,0 +1,44 @@
+
+> faculdade-backend@2.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: cliente válido
+ok 1 - cliente válido
+  ---
+  duration_ms: 1.918534
+  type: 'test'
+  ...
+# Subtest: cliente inválido
+ok 2 - cliente inválido
+  ---
+  duration_ms: 0.573415
+  type: 'test'
+  ...
+# Subtest: produto inválido
+ok 3 - produto inválido
+  ---
+  duration_ms: 0.240614
+  type: 'test'
+  ...
+# Subtest: produto válido
+ok 4 - produto válido
+  ---
+  duration_ms: 0.181409
+  type: 'test'
+  ...
+# Subtest: categoria sem nome
+ok 5 - categoria sem nome
+  ---
+  duration_ms: 0.342402
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.087185

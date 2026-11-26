@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0) {
             $stmt = $pdo->prepare('DELETE FROM categorias WHERE id = ?');
             $stmt->execute([$id]);
+            avisar_alteracao('categorias');
             flash('success', 'Categoria excluída com sucesso.');
         }
         header('Location: categorias.php');
@@ -32,10 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($id > 0) {
                 $stmt = $pdo->prepare('UPDATE categorias SET nome=?, descricao=?, ativo=? WHERE id=?');
                 $stmt->execute([$nome, $descricao, $ativo, $id]);
+                avisar_alteracao('categorias');
                 flash('success', 'Categoria atualizada com sucesso.');
             } else {
                 $stmt = $pdo->prepare('INSERT INTO categorias (nome, descricao, ativo) VALUES (?, ?, ?)');
                 $stmt->execute([$nome, $descricao, $ativo]);
+                avisar_alteracao('categorias');
                 flash('success', 'Categoria cadastrada com sucesso.');
             }
             header('Location: categorias.php');
